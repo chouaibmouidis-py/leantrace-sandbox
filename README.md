@@ -7,6 +7,9 @@ example code and configuration.
 [LeanTrace framework guarantees](docs/framework-guarantees.md) documents the
 behaviors verified in the framework and which checks you can reproduce here.
 
+[Local framework benchmark](docs/performance.md) reports the observed times,
+throughput and peak memory for two synthetic CSV volumes.
+
 ## Run it locally
 
 With uv 0.13.0 installed, run these commands from the repository root.

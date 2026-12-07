@@ -57,3 +57,5 @@ The toolbox's synthetic sample verifies exact Raw bytes and fingerprint,
 accepted and rejected row counts, and the Gold result. It also exercises
 duplicate-key failure and preservation of an existing output directory.
 Follow the [test toolkit](testing.md) to run the checks.
+
+See the [local framework benchmark](performance.md) for measured performance under a defined workload.
