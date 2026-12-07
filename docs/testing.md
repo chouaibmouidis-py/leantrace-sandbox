@@ -1,5 +1,8 @@
 # Test toolkit
 
+See the [framework guarantees](framework-guarantees.md) for the full
+verification scope and the checks reproduced by this toolbox.
+
 The test cases create isolated temporary directories. Run the full suite from
 the repository root.
 
