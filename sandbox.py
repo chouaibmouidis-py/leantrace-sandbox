@@ -7,43 +7,95 @@ from pathlib import Path
 
 import duckdb
 
+EXPECTED_HEADER = ["machine_id", "measured_at", "temperature_c"]
+EXPECTED_COLUMNS = {
+    "machine_id": "VARCHAR",
+    "measured_at": "TIMESTAMPTZ",
+    "temperature_c": "DOUBLE",
+}
+MISSING_KEY = "machine_id IS NULL OR measured_at IS NULL"
+INVALID_TEMPERATURE = "temperature_c IS NULL OR NOT isfinite(temperature_c)"
+
+
+def _validate_header(payload: bytes) -> None:
+    try:
+        text = payload.decode("utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise ValueError("Source is not valid UTF-8 text") from error
+    lines = text.splitlines()
+    first_line = lines[0] if lines else ""
+    header = [part.strip() for part in first_line.split(",")]
+    if header != EXPECTED_HEADER:
+        raise ValueError(
+            "Unexpected CSV header: expected "
+            + ",".join(EXPECTED_HEADER)
+            + "; received "
+            + (first_line or "<empty file>")
+        )
+
+
+def _read_error(error: duckdb.Error) -> ValueError:
+    lines = [line.strip() for line in str(error).splitlines() if line.strip()]
+    detail = lines[0] if lines else "unreadable CSV content"
+    for line in lines:
+        if "Could not convert" in line:
+            detail = line
+            break
+    else:
+        for line in lines:
+            if "Line:" in line:
+                detail = line
+                break
+    return ValueError(f"Invalid CSV content: {detail}")
+
 
 def run(source: Path, output: Path) -> dict[str, object]:
     payload = source.read_bytes()
+    _validate_header(payload)
     output.mkdir(parents=True)
     raw = output / "raw.csv"
     raw.write_bytes(payload)
 
     with duckdb.connect() as connection:
         connection.execute("SET TimeZone = 'UTC'").fetchall()
-        received = connection.read_csv(
-            str(raw),
-            header=True,
-            columns={
-                "machine_id": "VARCHAR",
-                "measured_at": "TIMESTAMPTZ",
-                "temperature_c": "DOUBLE",
-            },
-        )
-        received.create_view("measurements")
+        try:
+            received = connection.read_csv(
+                str(raw),
+                header=True,
+                columns=EXPECTED_COLUMNS,
+            )
+            received.create_view("measurements")
+            received.fetchall()
+        except duckdb.Error as error:
+            raise _read_error(error) from error
         has_duplicate = connection.sql("""
             SELECT EXISTS (
                 SELECT 1 FROM measurements
-                WHERE machine_id IS NOT NULL AND measured_at IS NOT NULL
+                WHERE NOT (machine_id IS NULL OR measured_at IS NULL)
                 GROUP BY machine_id, measured_at HAVING COUNT(*) > 1
             )
         """).fetchall()[0][0]
         if has_duplicate:
             raise ValueError("Duplicate measurement key")
 
-        accepted = connection.sql("""
-            SELECT * FROM measurements
-            WHERE machine_id IS NOT NULL AND measured_at IS NOT NULL
+        accepted = connection.sql(f"""
+            SELECT machine_id, measured_at, temperature_c FROM measurements
+            WHERE NOT ({MISSING_KEY}) AND NOT ({INVALID_TEMPERATURE})
         """)
-        rejected = connection.sql("""
-            SELECT * FROM measurements
-            WHERE machine_id IS NULL OR measured_at IS NULL
+        rejected = connection.sql(f"""
+            SELECT machine_id, measured_at, temperature_c,
+                   CASE WHEN {MISSING_KEY} THEN 'missing_key'
+                        ELSE 'invalid_temperature'
+                   END AS rejection_reason
+            FROM measurements
+            WHERE ({MISSING_KEY}) OR ({INVALID_TEMPERATURE})
         """)
+        accepted_count = accepted.count("*").fetchall()[0][0]
+        rejected_count = rejected.count("*").fetchall()[0][0]
+        if accepted_count == 0:
+            raise ValueError(
+                "No accepted measurement rows; refusing to publish an empty Gold result"
+            )
         accepted.write_parquet(str(output / "silver.parquet"))
         rejected.write_parquet(str(output / "rejected.parquet"))
         silver = connection.read_parquet(str(output / "silver.parquet"))
@@ -56,8 +108,8 @@ def run(source: Path, output: Path) -> dict[str, object]:
         """).write_csv(str(output / "gold.csv"), header=True)
         manifest = {
             "raw_sha256": hashlib.sha256(payload).hexdigest(),
-            "accepted_rows": accepted.count("*").fetchall()[0][0],
-            "rejected_rows": rejected.count("*").fetchall()[0][0],
+            "accepted_rows": accepted_count,
+            "rejected_rows": rejected_count,
         }
     (output / "manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"

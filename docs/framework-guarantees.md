@@ -1,6 +1,6 @@
 # LeanTrace framework guarantees
 
-This page describes the behavior verified in LeanTrace as of December 7, 2026.
+This page describes the behavior verified in LeanTrace as of December 9, 2026.
 Framework claims are based on automated tests with controlled inputs and, where
 stated, trials with a real service. The public sandbox lets readers reproduce
 selected data-quality checks on synthetic data.
@@ -53,10 +53,11 @@ selected data-quality checks on synthetic data.
 
 ## Reproduce selected checks
 
-The toolbox's synthetic sample verifies exact Raw bytes and fingerprint,
+The sandbox's synthetic sample verifies exact Raw bytes and fingerprint,
 accepted and rejected row counts, and the Gold result. It also exercises
-duplicate-key failure and preservation of an existing output directory.
-Follow the [test toolkit](testing.md) to run the checks.
+duplicate-key failure, header and value validation, rejection reasons, refusal
+to publish an empty Gold result, and preservation of an existing output
+directory. Follow the [test toolkit](testing.md) to run the checks.
 
 See the [local framework benchmark](performance.md) for measured performance under a defined workload.
 

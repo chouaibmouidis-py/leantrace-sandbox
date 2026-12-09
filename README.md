@@ -4,9 +4,16 @@ Run a small, standalone data quality exercise on synthetic machine measurements.
 The sandbox illustrates observable Raw, Silver and Gold results using its own
 example code and configuration.
 
+The [public sandbox page](https://leantrace.org/sandbox.html) explains what this
+repository reproduces and what it leaves to the wider framework.
+
 [Watch the LeanTrace product walkthrough](https://youtu.be/TbRIWUgPMa0)
 to see the admin workspace, run logs and Gold SQL queries. Then use the sandbox
 below to reproduce selected data quality checks locally.
+
+The walkthrough and this sandbox are separate examples. The video follows six
+synthetic orders in the admin workspace. The public sandbox below uses its own
+synthetic machine measurements: four input rows, three accepted and one rejected.
 
 ## Quick start
 
@@ -30,8 +37,8 @@ For another run, choose a new directory with `--output output/next`.
 | File | What to verify |
 | --- | --- |
 | `output/raw.csv` | The original bytes of the synthetic fixture |
-| `output/silver.parquet` | Three rows with a present measurement key |
-| `output/rejected.parquet` | One row with a missing machine ID |
+| `output/silver.parquet` | Three rows with a present measurement key and a finite temperature |
+| `output/rejected.parquet` | One row with a missing machine ID and a `rejection_reason` column |
 | `output/gold.csv` | Aggregates computed from the three accepted rows |
 | `output/manifest.json` | The Raw SHA-256 and the accepted and rejected counts |
 
@@ -40,6 +47,25 @@ For another run, choose a new directory with `--output output/next`.
 | press-01 | 2 | 22 | 24 |
 | press-02 | 1 | 18 | 18 |
 
+## Input rules
+
+The sandbox checks the synthetic input before publishing anything:
+
+- The header must be exactly `machine_id,measured_at,temperature_c`.
+- A row with a missing machine ID or timestamp is retained in
+  `rejected.parquet` with `rejection_reason = missing_key`.
+- A row with a missing or non-finite (`NaN`, `Infinity`) temperature is
+  retained with `rejection_reason = invalid_temperature`.
+- A non-numeric temperature or an invalid timestamp fails the run with a clear
+  message.
+- A repeated complete key stops the run before Gold.
+- An empty file, a header-only file, or a run with no accepted rows fails
+  instead of publishing an empty Gold result.
+
+The Raw file is written before these checks run, so a failed run still leaves
+the received bytes available for inspection. No Gold file is published on
+failure.
+
 ## Reproduce the checks
 
 ```sh
@@ -47,18 +73,19 @@ uv run --locked python -m unittest discover -s tests -v
 ```
 
 The suite checks Raw integrity, the Silver and Gold results, duplicate-key
-failure before Gold publication, and protection against overwriting an existing
-output directory. See the [testing guide](docs/testing.md) for individual commands,
-the [framework guarantees](docs/framework-guarantees.md) for the wider
+failure before Gold publication, header and value validation, and protection
+against overwriting an existing output directory. See the
+[testing guide](docs/testing.md) for individual commands, the
+[framework guarantees](docs/framework-guarantees.md) for the wider
 verification scope, and the [local benchmark](docs/performance.md) for measured
 performance on two synthetic CSV volumes.
 
 ## Measured ingestion endurance
 
 Read the [December 8–9 endurance report](docs/ingestion-endurance.md) for the
-22-hour GitHub Actions campaign and the separate AWS and local observations.
-The report distinguishes verified results, the NASA timeout, checkpoint
-handovers and the incomplete local run.
+22 active hours across four GitHub Actions legs, plus the separate AWS and local
+observations. The report distinguishes verified results, the NASA timeout,
+checkpoint handovers and the incomplete local run.
 
 The [engineering paper on the LeanTrace website](https://leantrace.org/engineering.html)
 provides a navigable presentation of the protocol and results.
