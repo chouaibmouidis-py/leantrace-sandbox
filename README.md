@@ -4,6 +4,9 @@ Run a small, standalone data quality exercise on synthetic machine measurements.
 The sandbox illustrates observable Raw, Silver and Gold results using its own
 example code and configuration.
 
+This repository contains only the standalone example. It does not include the
+LeanTrace framework source code, internal configuration or private documentation.
+
 The [public sandbox page](https://leantrace.org/sandbox.html) explains what this
 repository reproduces and what it leaves to the wider framework.
 
