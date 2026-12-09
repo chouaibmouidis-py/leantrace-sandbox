@@ -177,6 +177,32 @@ class SandboxTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid CSV content"):
                 run(source, output)
 
+    def test_non_numeric_temperature_fails_before_gold(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "bad-temperature.csv"
+            payload = (HEADER + "press-01,2026-01-01T10:00:00Z,invalid\n").encode()
+            source.write_bytes(payload)
+            output = root / "run"
+
+            with self.assertRaisesRegex(ValueError, "Invalid CSV content"):
+                run(source, output)
+            self.assertEqual((output / "raw.csv").read_bytes(), payload)
+            self.assertFalse((output / "gold.csv").exists())
+
+    def test_no_accepted_rows_refuses_gold(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "all-rejected.csv"
+            payload = (HEADER + ",2026-01-01T10:00:00Z,20\n").encode()
+            source.write_bytes(payload)
+            output = root / "run"
+
+            with self.assertRaisesRegex(ValueError, "No accepted measurement rows"):
+                run(source, output)
+            self.assertEqual((output / "raw.csv").read_bytes(), payload)
+            self.assertFalse((output / "gold.csv").exists())
+
     def test_cli_exits_non_zero_on_rejected_input(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

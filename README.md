@@ -65,9 +65,10 @@ The sandbox checks the synthetic input before publishing anything:
 - An empty file, a header-only file, or a run with no accepted rows fails
   instead of publishing an empty Gold result.
 
-The Raw file is written before these checks run, so a failed run still leaves
-the received bytes available for inspection. No Gold file is published on
-failure.
+The header is checked before creating the output directory. Once the header
+is accepted, Raw is written before value and key checks, so failures at those
+later stages leave the received bytes available for inspection. No Gold file
+is published on failure.
 
 ## Reproduce the checks
 
