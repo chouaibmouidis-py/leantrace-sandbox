@@ -59,3 +59,9 @@ duplicate-key failure and preservation of an existing output directory.
 Follow the [test toolkit](testing.md) to run the checks.
 
 See the [local framework benchmark](performance.md) for measured performance under a defined workload.
+
+## December 8–9 ingestion endurance evidence
+
+The [ingestion endurance report](ingestion-endurance.md) adds measured HTTP Raw
+integrity and synthetic Kafka adapter checks across GitHub Actions, AWS and
+macOS. Its scope is narrower than the full framework capabilities above.

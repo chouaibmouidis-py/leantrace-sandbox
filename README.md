@@ -4,7 +4,7 @@ Run a small, standalone data quality exercise on synthetic machine measurements.
 The sandbox illustrates observable Raw, Silver and Gold results using its own
 example code and configuration.
 
-[Watch the LeanTrace product walkthrough](https://www.youtube.com/watch?v=Q2MRvYDylWw)
+[Watch the LeanTrace product walkthrough](https://youtu.be/TbRIWUgPMa0)
 to see the admin workspace, run logs and Gold SQL queries. Then use the sandbox
 below to reproduce selected data quality checks locally.
 
@@ -52,3 +52,13 @@ output directory. See the [testing guide](docs/testing.md) for individual comman
 the [framework guarantees](docs/framework-guarantees.md) for the wider
 verification scope, and the [local benchmark](docs/performance.md) for measured
 performance on two synthetic CSV volumes.
+
+## Measured ingestion endurance
+
+Read the [December 8–9 endurance report](docs/ingestion-endurance.md) for the
+22-hour GitHub Actions campaign and the separate AWS and local observations.
+The report distinguishes verified results, the NASA timeout, checkpoint
+handovers and the incomplete local run.
+
+The [engineering paper on the LeanTrace website](https://leantrace.org/engineering.html)
+provides a navigable presentation of the protocol and results.
