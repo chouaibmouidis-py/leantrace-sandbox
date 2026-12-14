@@ -1,6 +1,9 @@
 # LeanTrace framework guarantees
 
-This page describes the behavior verified in LeanTrace as of December 9, 2026.
+The baseline tables below describe behavior verified as of December 9, 2026.
+The [current workflow evidence](current-workflow.md), reviewed December 14,
+adds the recorded UI, database synchronization and real Tableau cloud access.
+Those product observations are separate from the earlier endurance campaigns.
 Framework claims are based on automated tests with controlled inputs and, where
 stated, trials with a real service. The public sandbox lets readers reproduce
 selected data-quality checks on synthetic data.
@@ -27,7 +30,7 @@ selected data-quality checks on synthetic data.
 | Foreign-key checks | Configured relationships are checked against the referenced data. Invalid relationships can block a Silver run before publication. |
 | Versioned key settings | Admins can change and export saved key rules. Invalid edits and attempts to save over a newer version preserve the active configuration. |
 | Silver provenance | A completed run records its Raw inputs. Silver verifies published Parquet fingerprints when a run is loaded. A run without its manifest is rejected. |
-| Gold snapshots | An admin publishes Gold explicitly from verified Silver. In tested publication failures, the last successful snapshot remains available. An alteration to a published Gold file is detected even if the file size stays the same. |
+| Gold snapshots | An admin configures Gold publication from verified Silver, explicitly or on a saved schedule. In tested publication failures, the last successful snapshot remains available. An alteration to a published Gold file is detected even if the file size stays the same. |
 | Gold queries | Consumers can filter, aggregate and join published Gold tables with SQL. Tests verify rejection of writes and access to unpublished sources, plus limits on result rows, response size and execution time. |
 
 ## Workspace and operations

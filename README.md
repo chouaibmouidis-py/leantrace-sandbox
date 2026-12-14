@@ -10,13 +10,15 @@ LeanTrace framework source code, internal configuration or private documentation
 The [public sandbox page](https://leantrace.org/sandbox.html) explains what this
 repository reproduces and what it leaves to the wider framework.
 
-[Watch the LeanTrace product walkthrough](https://youtu.be/TbRIWUgPMa0)
-to see the admin workspace, run logs and Gold SQL queries. Then use the sandbox
-below to reproduce selected data quality checks locally.
+[Watch the current LeanTrace workflow](https://leantrace.org/demo.html)
+to see source schedules, versioned Silver rules, Gold SQL, real execution
+identifiers, cloud synchronization and Tableau reading real NOAA data. Read the
+[recorded workflow scope](docs/current-workflow.md) for the observed counts and
+the distinction between the framework and this standalone sandbox.
 
-The walkthrough and this sandbox are separate examples. The video follows six
-synthetic orders in the admin workspace. The public sandbox below uses its own
-synthetic machine measurements: four input rows, three accepted and one rejected.
+The current recording uses public source data. This sandbox uses four synthetic
+machine measurements: three accepted and one rejected. The earlier six-order
+walkthrough is retained on the demo page as a separate example.
 
 ## Quick start
 
