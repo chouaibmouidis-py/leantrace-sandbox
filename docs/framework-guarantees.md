@@ -1,12 +1,10 @@
 # LeanTrace framework guarantees
 
-The baseline tables below describe behavior verified as of December 9, 2026.
-The [current workflow evidence](current-workflow.md), reviewed December 14,
-adds the recorded UI, database synchronization and real Tableau cloud access.
-Those product observations are separate from the earlier endurance campaigns.
-Framework claims are based on automated tests with controlled inputs and, where
-stated, trials with a real service. The public sandbox lets readers reproduce
-selected data-quality checks on synthetic data.
+Reviewed December 14, 2026. These tables describe the framework's verified
+behavior. The [current workflow](current-workflow.md) covers the workspace and
+resource management. The [two AWS trials](ingestion-endurance.md) cover collection,
+processing, automatic recovery and stored-file integrity. The runnable sandbox
+provides the synthetic data-quality exercise described in the README.
 
 ## Ingestion and recovery
 
@@ -39,7 +37,7 @@ See the [current workflow update](current-workflow.md#resource-management-update
 | Capability | Verified behavior |
 | --- | --- |
 | Typed readers | JSON, CSV and Parquet feed the shared Silver workflow with typed batches. Configured JSON timestamp fields can be normalized to UTC. A Silver run can read an explicit ordered set of Raw files without modifying them. |
-| Primary-key checks | Missing primary keys block Silver by default. An explicit retry can exclude those rows and retain them separately. Duplicate primary keys block publication. |
+| Primary-key checks | Missing keys can be retained with rejection reasons through the configured Silver workflow. Later copies of a duplicate primary key are quarantined with their original record and reason, keeping the first accepted copy. |
 | Foreign-key checks | Configured relationships are checked against the referenced data. Invalid relationships can block a Silver run before publication. |
 | Versioned key settings | Admins can change and export saved key rules. Invalid edits and attempts to save over a newer version preserve the active configuration. |
 | Silver provenance | A completed run records its Raw inputs. Silver verifies published Parquet fingerprints when a run is loaded. A run without its manifest is rejected. |
@@ -55,18 +53,6 @@ See the [current workflow update](current-workflow.md#resource-management-update
 | Logs and retention | Logs record failures and support rotation. Cleanup tests verify that active logs and files outside the configured retention scope are preserved. |
 | Reproducible checks | The framework's locked environment and test commands have been exercised locally on macOS and Linux. GitHub Actions runs the public sandbox suite for this repository. |
 
-## Verification limits
-
-- Reservation and batch limits describe the quantities controlled by the
-  framework. Peak memory, throughput and cost depend on the workload and
-  deployment environment.
-- Kafka evidence covers bounded runs and replay. Continuous operation and
-  power-loss recovery still require validation. SCRAM and client certificates
-  have configuration-test coverage. Their end-to-end handshakes and credential
-  rotation still require validation.
-- Role separation is verified with local test identities. Production identity
-  providers and deployment hardening require their own checks.
-
 ## Reproduce selected checks
 
 The sandbox's synthetic sample verifies exact Raw bytes and fingerprint,
@@ -75,10 +61,8 @@ duplicate-key failure, header and value validation, rejection reasons, refusal
 to publish an empty Gold result, and preservation of an existing output
 directory. Follow the [test toolkit](testing.md) to run the checks.
 
-See the [local framework benchmark](performance.md) for measured performance under a defined workload.
+## AWS trial results
 
-## December 8–9 ingestion endurance evidence
-
-The [ingestion endurance report](ingestion-endurance.md) adds measured HTTP Raw
-integrity and synthetic Kafka adapter checks across GitHub Actions, AWS and
-macOS. Its scope is narrower than the full framework capabilities above.
+The [two-trial report](ingestion-endurance.md) presents 66-hour collection and
+the December 13–14 pipeline workload. Final pipeline verification checked
+41,533 files and their provenance links, with no integrity errors detected.

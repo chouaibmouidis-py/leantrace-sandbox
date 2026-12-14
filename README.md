@@ -17,8 +17,7 @@ identifiers, cloud synchronization and Tableau reading real NOAA data. Read the
 the distinction between the framework and this standalone sandbox.
 
 The current recording uses public source data. This sandbox uses four synthetic
-machine measurements: three accepted and one rejected. The earlier six-order
-walkthrough is retained on the demo page as a separate example.
+machine measurements: three accepted and one rejected.
 
 ## Resource management update
 
@@ -90,15 +89,15 @@ failure before Gold publication, header and value validation, and protection
 against overwriting an existing output directory. See the
 [testing guide](docs/testing.md) for individual commands, the
 [framework guarantees](docs/framework-guarantees.md) for the wider
-verification scope, and the [local benchmark](docs/performance.md) for measured
-performance on two synthetic CSV volumes.
+verification scope, and the [two AWS trials](docs/ingestion-endurance.md) for
+collection, processing, recovery and integrity results.
 
-## Measured ingestion endurance
+## Two AWS trials
 
-Read the [December 8–9 endurance report](docs/ingestion-endurance.md) for the
-22 active hours across four GitHub Actions legs, plus the separate AWS and local
-observations. The report distinguishes verified results, the NASA timeout,
-checkpoint handovers and the incomplete local run.
+The [current trial report](docs/ingestion-endurance.md) presents 66 hours of data
+collection and the December 13–14 Raw → Silver → Gold workload. The latter
+published 22 business tables, resumed after both memory stops and completed
+integrity checks on 41,533 files with no errors detected.
 
-The [engineering paper on the LeanTrace website](https://leantrace.org/engineering.html)
-provides a navigable presentation of the protocol and results.
+Read the [engineering paper](https://leantrace.org/engineering.html) for the
+configuration, results, recovery chronology and resource management improvements.

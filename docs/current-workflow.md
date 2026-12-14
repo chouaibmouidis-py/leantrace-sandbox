@@ -2,7 +2,7 @@
 
 Reviewed December 14, 2026. This document describes the recorded LeanTrace
 workspace. The [workflow video](https://leantrace.org/demo.html) and the
-[engineering paper](https://leantrace.org/engineering.html#current-workspace)
+[engineering paper](https://leantrace.org/engineering.html#pipeline-trial)
 provide the visual walkthrough and its technical scope.
 
 ## What the recording shows
@@ -24,20 +24,17 @@ provide the visual walkthrough and its technical scope.
 Cloud hosting is not restricted to one provider. PostgreSQL can be hosted locally
 or on cloud infrastructure. MotherDuck is the cloud database used in the recorded
 Tableau example. A cloud provider name is not a database connector: the selected
-connector and credentials must match the actual destination. The recording does
-not establish compatibility with every database product.
+connector and credentials must match the actual destination.
 
-## Keep the evidence scopes separate
+## Runnable sandbox
 
 The public sandbox remains a standalone exercise with four synthetic machine
 measurements: three accepted, one rejected and two Gold summaries. It does not
 contain the framework UI or reproduce the real-source workload above.
 
-The transfer journal is an audit of synchronizations, not proof of retained data
-history. SMTP is not configured in the recorded workspace; no delivered-email
-claim is made. Power BI is not demonstrated. The row counts are observations at
-capture time. This recording is separate from the completed ingestion endurance
-campaigns and does not extend their measured scope.
+The transfer journal records destination operations and run identifiers. The
+recording's row counts describe its captured snapshots. The completed AWS
+workloads are documented in the [two-trial report](ingestion-endurance.md).
 
 ## Resource management update - December 14, 2026
 
