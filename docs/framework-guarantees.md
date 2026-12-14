@@ -21,6 +21,19 @@ selected data-quality checks on synthetic data.
 | Kafka starting position | An unavailable committed position produces an error by default. The operator can explicitly allow a restart from the earliest retained message. A bounded local Kafka trial also exercised Raw through Silver and Gold. |
 | Capacity | The framework checks admission against the selected budget, releases reservations after tested failures and prioritizes waiting compute over new ingestion. The displayed figures are reservations. |
 
+## Resource management - December 14, 2026
+
+| Capability | Verified behavior |
+| --- | --- |
+| Gold input scans | Reusable scanners read up to 8,192 rows per batch without batch/file read-ahead or parallel Arrow reads. Tests preserve SQL results and self-joins. |
+| Transfer admission | Local and cloud operations reserve capacity within the selected profile, wait while capacity is occupied and release reservations after failure. |
+| Adapter budgets | MotherDuck derives its engine limit from the reservation. PostgreSQL checks decoded export batch sizes. Current and history exports receive the same allowance. |
+| Publication independence | Scheduled Gold publication queues destination work separately; BI tools read published data through their destination. |
+
+The December 14 framework suite completed with 1,135 passing tests; four
+PostgreSQL integration tests require their external database configuration.
+See the [current workflow update](current-workflow.md#resource-management-update---december-14-2026).
+
 ## Data quality and publication
 
 | Capability | Verified behavior |

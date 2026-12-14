@@ -38,3 +38,29 @@ history. SMTP is not configured in the recorded workspace; no delivered-email
 claim is made. Power BI is not demonstrated. The row counts are observations at
 capture time. This recording is separate from the completed ingestion endurance
 campaigns and does not extend their measured scope.
+
+## Resource management update - December 14, 2026
+
+Gold publication and SQL queries use reusable Arrow scanners with at most 8,192
+rows per input batch, no batch or file read-ahead and no parallel Arrow reads.
+Filtering, aggregation and joins retain their existing results.
+
+Destination connection checks and transfers reserve the smaller of the profile's
+per-treatment allowance and 25% of its shared budget. Requests wait for capacity
+and return their reservation after success or failure. Waiting destination
+requests are serialized before taking a reservation. Transfers share admission
+with ingestion, leaving the 75% compute share available under the existing rules.
+
+MotherDuck uses one DuckDB thread and assigns 50% of the transfer reservation to
+its engine limit. PostgreSQL reads export batches serially and checks their decoded
+size against the smaller of 8 MiB and 10% of the reservation. Current-state and
+history transfers apply the same allowance. Scheduled Gold publication remains
+independent of transfer execution, and BI tools read the destination separately.
+
+The framework verification run completed with **1,135 passing tests**. Four
+PostgreSQL integration tests require a configured external database. Checks cover
+real SQL results, reusable scans, capacity admission, waiting, failure cleanup and
+current/history memory settings. These mechanisms belong to the framework; the
+sandbox remains the standalone synthetic exercise described in its quick start.
+
+Read the [engineering update](https://leantrace.org/engineering.html#resource-management).

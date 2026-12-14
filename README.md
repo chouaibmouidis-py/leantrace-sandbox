@@ -20,6 +20,13 @@ The current recording uses public source data. This sandbox uses four synthetic
 machine measurements: three accepted and one rejected. The earlier six-order
 walkthrough is retained on the demo page as a separate example.
 
+## Resource management update
+
+Gold input reads now use controlled batches, and local and cloud transfers share
+the framework's profile-based capacity accounting. Transfers wait for available
+capacity and release their reservation after success or failure. Gold publication
+remains independent of BI access. Read the [technical details and verification](docs/current-workflow.md#resource-management-update---december-14-2026).
+
 ## Quick start
 
 With uv 0.13.0 installed, run these commands in a terminal.
