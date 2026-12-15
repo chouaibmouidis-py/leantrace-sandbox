@@ -68,6 +68,12 @@ If an initial setup screen appears, contact LeanTrace to complete workspace prov
 Consumers see the Gold workspace. An administrator sees the full customer workspace.
 Capacity profiles and server provisioning are handled by LeanTrace.
 
+### Administration scope
+
+Administrators create sources and manage schedules, formats, keys, business rules
+and Gold publication queries. Changes to an existing source definition and the
+provisioning of a new Gold table are handled by LeanTrace.
+
 Switching between workspace tools preserves the open tools' drafts and selections
 in that browser session. Use each tool's save action to persist changes. Reloading
 or signing out can lose unsaved work.
@@ -90,8 +96,7 @@ or signing out can lose unsaved work.
 8. Find the source under **Configured sources** and inspect its connection and schedule.
 
 A sample helps configure the schema; it is not a completed ingestion run. The sample
-is removed after reading. A created source is not edited through this creation form.
-For a change to an existing source definition, contact LeanTrace.
+is removed after reading.
 
 ### Connection checklist
 
@@ -234,8 +239,7 @@ from accepted data and carry rejection reasons.
 3. Check the displayed source, then select **Publish Gold**.
 4. Read the publication result and refresh Gold to inspect the available table.
 
-The selector lists configured Gold tables. If your desired table is absent, contact
-LeanTrace to provision its definition; this selector does not create arbitrary tables.
+The selector lists configured Gold tables.
 
 ### Schedule a publication
 
