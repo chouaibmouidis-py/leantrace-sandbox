@@ -19,12 +19,6 @@ the distinction between the framework and this standalone sandbox.
 The current recording uses public source data. This sandbox uses four synthetic
 machine measurements: three accepted and one rejected.
 
-## User documentation
-
-Read the [LeanTrace user guide](docs/user-guide.md) for the hosted administrator
-and consumer workflows: sources, Silver rules, Gold SQL, monitoring, destinations,
-notifications and accounts.
-
 ## Hosted LeanTrace
 
 LeanTrace hosts and operates the full platform. Plans start at **$2,000/month**
