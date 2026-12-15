@@ -29,27 +29,25 @@ Consumer accounts access the Gold SQL workspace; external BI licenses are separa
 | Growth | 15 | 30 | 500 GB |
 | Enterprise | Contractual | Contractual | Contractual |
 
-Incoming volume counts source payload bytes accepted into Raw during the billing
-month, before internal compression. Silver and Gold outputs do not count again.
-Intentional source reloads count as new incoming data. There is no per-source
-charge or automatic usage overage. Extensions require agreement before a plan change.
+There is no per-source charge or automatic usage overage. Extensions require agreement before a plan change.
 The service agreement confirms processing frequency, concurrency and retention,
 and the processing and storage envelope before activation.
 
 ## Onboarding and support
 
-| Plan | Onboarding | Recurring accompaniment | First human response |
+| Plan | Initial onboarding — once at setup | Scheduled operations sessions per month | Support — first human response time |
 | --- | --- | --- | --- |
-| Starter | Documentation + one 30-minute session | Operational support | Within 8 business hours |
-| Team | Documentation + one 1-hour session | One 1-hour operations session/month | Within 8 business hours |
-| Growth | Documentation + two 1-hour sessions | Two 1-hour operations sessions/month | Within 4 business hours |
-| Enterprise | Technical scoping + tailored deployment plan | Named contact + monthly operations review | Contractual coverage |
+| Starter | Documentation + 1 × 30-minute session (30 minutes total) | No scheduled sessions; operational support included | Within 8 business hours |
+| Team | Documentation + 1 × 1-hour session (1 hour total) | 1 × 1-hour session (1 hour/month) | Within 8 business hours |
+| Growth | Documentation + 2 × 1-hour sessions (2 hours total) | 2 × 1-hour sessions (2 hours/month) | Within 4 business hours |
+| Enterprise | Technical scoping + tailored deployment plan | Named contact + monthly operations review | Response time specified in the contract |
 
 Business hours: Monday–Friday, 09:00–18:00 in the contractual time zone, excluding
 agreed public holidays. Response targets concern the first human response, not
 guaranteed resolution. Onboarding covers workspace access, supported-source
 connection procedures, rule configuration and the first publication workflow.
-Bespoke connectors are scoped separately. Operations sessions review execution
+Initial onboarding takes place once at setup and is separate from monthly
+operations sessions. Operations sessions review execution
 results, configuration and operational questions. Customers manage source access,
 business rules and downstream BI tools.
 
@@ -59,7 +57,6 @@ Enterprise includes reserved processing capacity, a tailored deployment plan,
 a named contact and a monthly operations review. The agreement specifies accounts,
 source and table allowances, processing frequency and concurrency, retention,
 backups, restoration, support coverage, availability and recovery commitments.
-24/7 support and multi-region operation are individually scoped and priced when requested.
 
 [View plans on the website](https://leantrace.org/pricing.html) or
 [contact LeanTrace](mailto:contact@leantrace.org) to scope a deployment.
