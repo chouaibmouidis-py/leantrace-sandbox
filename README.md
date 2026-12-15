@@ -19,6 +19,14 @@ the distinction between the framework and this standalone sandbox.
 The current recording uses public source data. This sandbox uses four synthetic
 machine measurements: three accepted and one rejected.
 
+## Hosted LeanTrace
+
+LeanTrace hosts and operates the full platform. Plans start at **$2,000/month**
+(USD, excluding taxes), including platform maintenance, updates and onboarding.
+See [plans and included services](docs/hosted-plans.md) or the
+[website pricing page](https://leantrace.org/pricing.html).
+The standalone sandbox below remains free to run locally.
+
 ## Resource management update
 
 Gold input reads now use controlled batches, and local and cloud transfers share
