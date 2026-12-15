@@ -16,15 +16,14 @@ provide the visual walkthrough and its technical scope.
 | Gold | 22 published business tables, including detailed records and summaries. A read-only query returns real Vélib availability data. |
 | Monitoring | Actual execution identifiers, accepted and quarantined counts, and application notifications. |
 | Database destinations | Automatic synchronization after successful Gold publication, with table name, run identifier, row count and outcome in the transfer journal. |
-| Tableau | A live cloud connection displays `gold.noaa_alerts`: 13 fields and 668 rows in the captured snapshot. |
-| Local database | Docker shows the separate PostgreSQL instance running, with local port 5433 forwarded to 5432. |
+| BI | A live cloud connection displays `gold.noaa_alerts`: 13 fields and 668 rows in the captured snapshot. |
+| Local database | The recording shows a separate local destination. |
 
 ## Local and cloud
 
-Cloud hosting is not restricted to one provider. PostgreSQL can be hosted locally
-or on cloud infrastructure. MotherDuck is the cloud database used in the recorded
-Tableau example. A cloud provider name is not a database connector: the selected
-connector and credentials must match the actual destination.
+Published Gold datasets can be sent to a destination hosted locally or in the
+cloud. Select the connection settings and credentials that match your destination.
+BI readers access published results independently of processing.
 
 ## Runnable sandbox
 
@@ -33,13 +32,13 @@ measurements: three accepted, one rejected and two Gold summaries. It does not
 contain the framework UI or reproduce the real-source workload above.
 
 The transfer journal records destination operations and run identifiers. The
-recording's row counts describe its captured snapshots. The completed AWS
+recording's row counts describe its captured snapshots. The completed cloud
 workloads are documented in the [two-trial report](ingestion-endurance.md).
 
 ## Resource management update - December 14, 2026
 
-Gold publication and SQL queries use reusable Arrow scanners with at most 8,192
-rows per input batch, no batch or file read-ahead and no parallel Arrow reads.
+Gold publication and SQL queries use reusable input readers with at most 8,192
+rows per input batch, no batch or file read-ahead and no parallel input reads.
 Filtering, aggregation and joins retain their existing results.
 
 Destination connection checks and transfers reserve the smaller of the profile's
@@ -48,14 +47,13 @@ and return their reservation after success or failure. Waiting destination
 requests are serialized before taking a reservation. Transfers share admission
 with ingestion, leaving the 75% compute share available under the existing rules.
 
-MotherDuck uses one DuckDB thread and assigns 50% of the transfer reservation to
-its engine limit. PostgreSQL reads export batches serially and checks their decoded
-size against the smaller of 8 MiB and 10% of the reservation. Current-state and
+Destination transfers apply memory limits derived from their reservation. Export
+batches are read sequentially and checked against the reserved allowance. Current-state and
 history transfers apply the same allowance. Scheduled Gold publication remains
 independent of transfer execution, and BI tools read the destination separately.
 
 The framework verification run completed with **1,135 passing tests**. Four
-PostgreSQL integration tests require a configured external database. Checks cover
+database integration tests require a configured external database. Checks cover
 real SQL results, reusable scans, capacity admission, waiting, failure cleanup and
 current/history memory settings. These mechanisms belong to the framework; the
 sandbox remains the standalone synthetic exercise described in its quick start.

@@ -1,7 +1,6 @@
-# Two AWS trials
+# Two cloud trials
 
-Reviewed December 14, 2026. Times are UTC. Both trials used AWS EC2 with
-Amazon Linux 2023. The [engineering paper](https://leantrace.org/engineering.html)
+Reviewed December 14, 2026. Times are UTC. Both trials used a cloud instance with 2 vCPU and 2 GiB RAM. The [engineering paper](https://leantrace.org/engineering.html)
 presents the two workloads, their results and verification.
 
 ## 66-hour collection trial
@@ -9,24 +8,24 @@ presents the two workloads, their results and verification.
 From December 9 at 20:03:43 to December 12 at 14:01:09, the ingestion harness
 ran in one process for 65 h 57 min before the operator stopped it. It collected
 USGS, NOAA and NASA EONET responses every five minutes alongside a simulated
-Kafka flow.
+message flow.
 
 | Measure | Result |
 | --- | --- |
 | HTTP responses verified | 792 per source |
 | HTTP or transport errors | 0 recorded |
-| Synthetic Kafka deliveries verified | 47,489 across two partitions, contiguous positions |
+| Synthetic message stream deliveries verified | 47,489 across two partitions, contiguous positions |
 | Repeated-delivery checks | 792 |
 | Memory samples | 15,830, one every 15 seconds |
-| Python RSS after the first hour | 43.8–45.3 MiB |
+| Process RSS after the first hour | 43.8–45.3 MiB |
 
 The HTTP checks compared received and stored byte counts and SHA-256 fingerprints.
-Repeated identical Kafka deliveries reused their existing Raw files. Kafka messages
+Repeated identical message stream deliveries reused their existing Raw files. Stream messages
 and consumer callbacks were simulated in this collection workload.
 
 ## December 13–14 pipeline trial
 
-The application, Apache Kafka and public-stream producers ran on a t3.small
+The application, message broker and public-stream producers ran on a cloud
 instance with 2 vCPU and 2 GiB RAM. Fifteen sources were configured; twelve
 produced Silver runs, and 22 business tables were published in Gold.
 
@@ -59,9 +58,9 @@ was published at 11:41:05 from that completed Silver run.
 
 ### Recorded operation outcomes
 
-The source journal records 33 extraction failures: ten initial Kafka failures
-for each of Bluesky, RIPE and Wikimedia, plus one for each GHCN S3 source and
-one for RNAcentral PostgreSQL. The three sources without Silver account for
+The source journal records 33 extraction failures: ten initial message stream failures
+for each of Bluesky, RIPE and Wikimedia, plus one for each GHCN object storage source and
+one for RNAcentral database. The three sources without Silver account for
 2,871 repeated summary-publication failures; NYC summary recorded 95 failures
 before successful publication.
 
@@ -71,9 +70,9 @@ its cloud token. Later transfers succeeded.
 
 ### Final integrity checks
 
-After the services stopped, verification checked the stored AWS data against
+After the services stopped, verification checked the stored cloud data against
 its metadata and manifests. It compared fingerprints, sizes and declared
-Parquet row counts, and followed Raw → Silver → Gold provenance.
+dataset row counts, and followed Raw → Silver → Gold provenance.
 
 | Check | Result |
 | --- | --- |

@@ -28,7 +28,7 @@ uv run --locked python sandbox.py --source fixtures/measurements.csv --output ou
 ```
 
 In this fixture, the key is the pair of machine ID and timestamp. A row with a
-missing key is retained in the rejected Parquet file with
+missing key is retained in the rejected columnar file with
 `rejection_reason = missing_key`. A repeated complete key stops the run before
 Gold. A missing, null or non-finite temperature is retained with
 `rejection_reason = invalid_temperature`. An unexpected or reordered header,

@@ -130,11 +130,11 @@ The listed subscriptions cover the LeanTrace service. Your BI tools and external
 
 ### Which sources and destinations can we connect?
 
-The documented framework supports local files, HTTP, PostgreSQL, S3, SFTP and Kafka inputs. Gold synchronization supports PostgreSQL and MotherDuck destinations. We confirm the connector, authentication and data format for your source during scoping. See the [solution overview](https://leantrace.org/solution.html) and [workflow demonstration](https://leantrace.org/demo.html).
+LeanTrace connects supported files, feeds, databases, object storage and message streams. Published Gold datasets can be synchronized to a configured destination. We confirm the connector, authentication and data format for your source during scoping. See the [solution overview](https://leantrace.org/solution.html) and [workflow demonstration](https://leantrace.org/demo.html).
 
 ### Does our BI tool control whether processing completes?
 
-No. Gold publication and destination transfer are separate from BI access. Tableau, Power BI or another BI tool reads the published destination independently; a user does not need to open a dashboard for the internal workflow to run.
+No. Gold publication and destination transfer are separate from BI access. BI, BI or another BI tool reads the published destination independently; a user does not need to open a dashboard for the internal workflow to run.
 
 ### What does the audit trail record?
 

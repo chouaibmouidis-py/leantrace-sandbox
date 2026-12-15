@@ -12,7 +12,7 @@ repository reproduces and what it leaves to the wider framework.
 
 [Watch the current LeanTrace workflow](https://leantrace.org/demo.html)
 to see source schedules, versioned Silver rules, Gold SQL, real execution
-identifiers, cloud synchronization and Tableau reading real NOAA data. Read the
+identifiers, cloud synchronization and a BI reader displaying real NOAA data. Read the
 [recorded workflow scope](docs/current-workflow.md) for the observed counts and
 the distinction between the framework and this standalone sandbox.
 
@@ -47,8 +47,8 @@ uv run --locked python sandbox.py
 **Expected result:** 3 accepted measurements, 1 rejected measurement with a
 missing machine ID, and 2 machine summaries in `output/gold.csv`.
 
-The initial setup downloads Python and DuckDB if needed. The sandbox itself
-runs locally without a cloud account, credentials, or a database server.
+The initial setup downloads the required runtime dependencies if needed.
+The sandbox itself runs locally without a cloud account, credentials, or a database server.
 For another run, choose a new directory with `--output output/next`.
 
 ## Inspect the results
@@ -97,10 +97,10 @@ failure before Gold publication, header and value validation, and protection
 against overwriting an existing output directory. See the
 [testing guide](docs/testing.md) for individual commands, the
 [framework guarantees](docs/framework-guarantees.md) for the wider
-verification scope, and the [two AWS trials](docs/ingestion-endurance.md) for
+verification scope, and the [two cloud trials](docs/ingestion-endurance.md) for
 collection, processing, recovery and integrity results.
 
-## Two AWS trials
+## Two cloud trials
 
 The [current trial report](docs/ingestion-endurance.md) presents 66 hours of data
 collection and the December 13–14 Raw → Silver → Gold workload. The latter
