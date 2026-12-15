@@ -1,12 +1,6 @@
 # LeanTrace hosted plans
 
-LeanTrace hosts and operates the platform. Customers connect supported sources,
-configure business rules and use published datasets. The framework source code
-is private. This repository remains a free, standalone local exercise.
-
-## Monthly subscriptions
-
-Prices are in USD excluding taxes.
+Monthly subscriptions in USD, excluding taxes.
 
 | Plan | Administrators | Consumers | Monthly price |
 | --- | ---: | ---: | ---: |
@@ -15,9 +9,16 @@ Prices are in USD excluding taxes.
 | Growth | 5 | 50 | $7,000 |
 | Enterprise | Custom | Custom | From $30,000 |
 
+LeanTrace hosts and operates the platform. Customers connect supported sources,
+configure business rules and use published datasets. The framework source code
+is private. This repository remains a free, standalone local exercise.
+
+
 All plans include platform hosting and operation, maintenance and updates,
 Raw preservation with SHA-256 fingerprints, configured Silver checks, rejection
 quarantine with reasons, Gold publication and source-to-output traceability.
+An access and security journal records who did what and when; entries cannot be
+edited or deleted through the application.
 Consumer accounts access the Gold SQL workspace; external BI licenses are separate.
 
 ## Technical allowances
@@ -60,3 +61,105 @@ backups, restoration, support coverage, availability and recovery commitments.
 
 [View plans on the website](https://leantrace.org/pricing.html) or
 [contact LeanTrace](mailto:contact@leantrace.org) to scope a deployment.
+
+## Commercial questions
+
+### Which plan should we choose?
+
+Choose Starter for a first team (2 administrators and 10 consumers), Team for a growing team (3 and 20), or Growth for several teams (5 and 50). Enterprise covers a wider deployment with tailored capacity and contractual service requirements. Review the source, Gold table and monthly data allowances alongside your account needs.
+
+### What are the subscription prices?
+
+Starter is $2,000/month, Team $4,500/month and Growth $7,000/month. Enterprise starts at $30,000/month with a tailored quote. Prices are in USD excluding taxes. [Compare all plans and included services](https://leantrace.org/pricing.html).
+
+### What is included in the subscription?
+
+LeanTrace hosts and operates the platform. Every plan includes platform maintenance and updates, Raw preservation with SHA-256 fingerprints, configured Silver quality checks, rejected records retained with reasons, Gold publication and source-to-output traceability. Onboarding, accounts and support are included according to your plan.
+
+### Do we have to host LeanTrace or obtain its source code?
+
+No. LeanTrace hosts and operates the processing platform and its resources. Your team connects supported sources and configures its workflows. The framework source code remains private. The free GitHub sandbox is a separate local example.
+
+### What is the difference between an administrator and a consumer?
+
+Administrators configure sources, rules, publication queries and schedules, and manage workspace accounts within their permissions. Consumers use the Gold SQL workspace and the datasets they are authorized to access. These are LeanTrace accounts, not licenses for Tableau, Power BI or another BI product.
+
+### Are traceability and quality checks reserved for Enterprise?
+
+No. Raw integrity fingerprints, configured Silver checks, rejection quarantine and Gold publication are part of every plan. Plans differ in included accounts, technical allowances, accompaniment and support.
+
+### What are the technical limits?
+
+Starter includes up to 5 connected sources, 10 published Gold tables and 100 GB of incoming data per month. Team includes 10 sources, 20 Gold tables and 250 GB/month. Growth includes 15 sources, 30 Gold tables and 500 GB/month. Enterprise allowances are specified in the agreement.
+
+### Are we charged for each source or each additional gigabyte?
+
+The subscription is a fixed plan with included technical allowances. There is no separate per-source charge or automatic usage overage bill. An extension or plan change is agreed before it is applied.
+
+### What happens if our needs exceed the plan?
+
+Contact LeanTrace to agree an appropriate capacity extension or plan change. The service agreement records the applicable limits and how reaching them is handled. There is no automatic overage charge; an allowance is not an unlimited processing commitment.
+
+### Can we add accounts or change plans?
+
+Yes. Discuss the additional administrator or consumer accounts, source connections or processing capacity you need with LeanTrace. The price and effective date of the revised scope are agreed before the change.
+
+### Does incoming volume alone determine performance?
+
+No. Processing frequency, concurrent workflows, data formats and transformation queries also affect the required resources. LeanTrace scopes the processing and storage envelope with you before activation, including retention needs.
+
+### What does onboarding include?
+
+Documentation and guided configuration of workspace access, supported-source connections, business rules and the first publication workflow. Starter includes one 30-minute session; Team one 1-hour session; Growth two 1-hour sessions. These are initial sessions, once at setup. Enterprise includes technical scoping and a tailored deployment plan.
+
+### How many operations sessions are included each month?
+
+Starter includes operational support with no scheduled monthly session. Team includes one 1-hour session per month (1 hour total). Growth includes two 1-hour sessions per month (2 hours total). Enterprise includes a named contact and a monthly operations review. These sessions are separate from initial onboarding.
+
+### How quickly will a human answer a support request?
+
+Starter and Team have a first-response target of 8 business hours; Growth 4 business hours. Enterprise response times and coverage are specified in the contract. Business hours are Monday–Friday, 09:00–18:00 in the contractual time zone, excluding agreed public holidays. These are first human response targets, not guaranteed resolution times.
+
+### What changes with Enterprise?
+
+Enterprise includes technical scoping, a tailored deployment plan, reserved processing capacity, a named contact and a monthly operations review. The agreement specifies account and data allowances, processing frequency and concurrency, retention, backups, restoration, support coverage and availability and recovery commitments.
+
+### Are BI subscriptions and destination database costs included?
+
+The listed subscriptions cover the LeanTrace service. Your BI tools and external destination databases are separate services. The proposal identifies the hosting and destination arrangements and any costs outside the LeanTrace subscription.
+
+### Which sources and destinations can we connect?
+
+The documented framework supports local files, HTTP, PostgreSQL, S3, SFTP and Kafka inputs. Gold synchronization supports PostgreSQL and MotherDuck destinations. We confirm the connector, authentication and data format for your source during scoping. See the [solution overview](https://leantrace.org/solution.html) and [workflow demonstration](https://leantrace.org/demo.html).
+
+### Does our BI tool control whether processing completes?
+
+No. Gold publication and destination transfer are separate from BI access. Tableau, Power BI or another BI tool reads the published destination independently; a user does not need to open a dashboard for the internal workflow to run.
+
+### What does the audit trail record?
+
+The access and security journal records sign-ins, lockouts, unlocks, address changes and refused addresses, with who, what and when. Entries cannot be edited or deleted through the application. Data integrity fingerprints and workflow provenance provide separate evidence about received files and published results.
+
+### Where are hosting, retention and backup arrangements described?
+
+The customer service agreement records hosting location, access permissions, retention periods, backup arrangements, restoration and deletion procedures before activation. The published pricing table does not promise unlimited historical storage. See [data handling](https://leantrace.org/policies.html#data).
+
+### What remains our responsibility?
+
+Your organization manages access to its source systems, defines its business validation rules and the datasets it wants to publish, and manages downstream BI tools. LeanTrace operates and maintains the hosted processing platform. The service agreement records the responsibilities for the deployment.
+
+### Can we evaluate LeanTrace before subscribing?
+
+You can watch the [product demonstrations](https://leantrace.org/demo.html), inspect the [engineering reports](https://leantrace.org/engineering.html), and run the free [standalone GitHub sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox). Contact LeanTrace to discuss an evaluation using a defined workflow; its scope and commercial terms are agreed separately.
+
+### How do we subscribe and how is billing arranged?
+
+Contact LeanTrace with your sources, intended workflows, account needs and publication schedule. The proposal states the selected plan, service scope, applicable taxes, payment schedule, activation and any separately scoped work. Subscription duration, renewal and cancellation terms are specified in the agreement.
+
+### How are data return and deletion handled when the service ends?
+
+The service agreement specifies data return, the export scope and format, the retrieval period and the deletion procedure, including the treatment of backups. These arrangements are agreed before activation.
+
+### What evidence can our technical team review?
+
+The engineering paper documents the 66-hour ingestion trial and the separate approximately 36-hour workflow qualification across 15 configured sources and 22 Gold tables. The latter verified 41,533 files with zero integrity errors and records recovery after both memory stops. Read the [qualification scope and results](https://leantrace.org/engineering.html#pipeline-trial).
