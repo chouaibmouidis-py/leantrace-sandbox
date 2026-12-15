@@ -19,7 +19,7 @@ Raw preservation with SHA-256 fingerprints, configured Silver checks, rejection
 quarantine with reasons, Gold publication and source-to-output traceability.
 An access and security journal records who did what and when; entries cannot be
 edited or deleted through the application.
-Consumer accounts access the Gold SQL workspace; external BI licenses are separate.
+Consumer accounts access the Gold SQL workspace.
 
 ## Technical allowances
 
@@ -36,12 +36,12 @@ and the processing and storage envelope before activation.
 
 ## Onboarding and support
 
-| Plan | Initial onboarding — once at setup | Scheduled operations sessions per month | Support — first human response time |
+| Plan | Initial onboarding — once at setup | Monthly operations accompaniment | Support — first human response time |
 | --- | --- | --- | --- |
-| Starter | Documentation + 1 × 30-minute session (30 minutes total) | No scheduled sessions; operational support included | Within 8 business hours |
-| Team | Documentation + 1 × 1-hour session (1 hour total) | 1 × 1-hour session (1 hour/month) | Within 8 business hours |
-| Growth | Documentation + 2 × 1-hour sessions (2 hours total) | 2 × 1-hour sessions (2 hours/month) | Within 4 business hours |
-| Enterprise | Technical scoping + tailored deployment plan | Named contact + monthly operations review | Response time specified in the contract |
+| Starter | Documentation and 30 minutes of guided setup | Operational support | Within 8 business hours |
+| Team | Documentation and 1 hour of guided setup | 1 hour per month | Within 8 business hours |
+| Growth | Documentation and 2 hours of guided setup | 2 hours per month | Within 4 business hours |
+| Enterprise | Technical scoping and a tailored deployment plan | Named contact and monthly operations review | Response time specified in the contract |
 
 Business hours: Monday–Friday, 09:00–18:00 in the contractual time zone, excluding
 agreed public holidays. Response targets concern the first human response, not
@@ -82,7 +82,7 @@ No. LeanTrace hosts and operates the processing platform and its resources. Your
 
 ### What is the difference between an administrator and a consumer?
 
-Administrators configure sources, rules, publication queries and schedules, and manage workspace accounts within their permissions. Consumers use the Gold SQL workspace and the datasets they are authorized to access. These are LeanTrace accounts, not licenses for Tableau, Power BI or another BI product.
+Administrators configure sources, rules, publication queries and schedules, and manage workspace accounts within their permissions. Consumers use the Gold SQL workspace and the datasets they are authorized to access.
 
 ### Are traceability and quality checks reserved for Enterprise?
 
@@ -110,11 +110,11 @@ No. Processing frequency, concurrent workflows, data formats and transformation 
 
 ### What does onboarding include?
 
-Documentation and guided configuration of workspace access, supported-source connections, business rules and the first publication workflow. Starter includes one 30-minute session; Team one 1-hour session; Growth two 1-hour sessions. These are initial sessions, once at setup. Enterprise includes technical scoping and a tailored deployment plan.
+Documentation and guided configuration of workspace access, supported-source connections, business rules and the first publication workflow. Starter includes 30 minutes of guided setup; Team 1 hour; Growth 2 hours. These are initial sessions, once at setup. Enterprise includes technical scoping and a tailored deployment plan.
 
 ### How many operations sessions are included each month?
 
-Starter includes operational support with no scheduled monthly session. Team includes one 1-hour session per month (1 hour total). Growth includes two 1-hour sessions per month (2 hours total). Enterprise includes a named contact and a monthly operations review. These sessions are separate from initial onboarding.
+Starter includes operational support with no scheduled monthly session. Team includes 1 hour per month. Growth includes 2 hours per month. Enterprise includes a named contact and a monthly operations review. These sessions are separate from initial onboarding.
 
 ### How quickly will a human answer a support request?
 
