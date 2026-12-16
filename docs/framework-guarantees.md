@@ -1,6 +1,6 @@
 # LeanTrace framework guarantees
 
-Reviewed December 14, 2026. These tables describe the framework's verified
+Reviewed December 16, 2026. These tables describe the framework's verified
 behavior. The [current workflow](current-workflow.md) covers the workspace and
 resource management. The [two cloud trials](ingestion-endurance.md) cover collection,
 processing, automatic recovery and stored-file integrity. The runnable sandbox
@@ -41,8 +41,22 @@ See the [current workflow update](current-workflow.md#resource-management-update
 | Foreign-key checks | Configured relationships are checked against the referenced data. Invalid relationships can block a Silver run before publication. |
 | Versioned key settings | Admins can change and export saved key rules. Invalid edits and attempts to save over a newer version preserve the active configuration. |
 | Silver provenance | A completed run records its Raw inputs. Silver verifies published dataset fingerprints when a run is loaded. A run without its manifest is rejected. |
-| Gold snapshots | An admin configures Gold publication from verified Silver, explicitly or on a saved schedule. In tested publication failures, the last successful snapshot remains available. An alteration to a published Gold file is detected even if the file size stays the same. |
+| Gold snapshots | An admin configures automatic Gold publication from verified Silver on a saved schedule. In tested publication failures, the last successful snapshot remains available. An alteration to a published Gold file is detected even if the file size stays the same. |
 | Gold queries | Consumers can filter, aggregate and join published Gold tables with SQL. Tests verify rejection of writes and access to unpublished sources, plus limits on result rows, response size and execution time. |
+
+## Business model and BI evidence
+
+The synthetic enterprise qualification covers 4 fact tables, 9 dimensions and 23
+relationships with automatic 60-second model publication. The recorded BI results
+match independent destination queries. A joined-sale evidence view shows each sale,
+its customer and product, and three distinct Gold file fingerprints. Each hash was
+verified against the published file, manifest and destination record. Fingerprints
+identify files; records from the same file share them.
+
+See the [current workflow](current-workflow.md#latest-business-model-walkthrough)
+and the [illustrated guide](https://leantrace.org/user-guide.html#trace-joined-business-rows).
+These checks belong to the full platform; the standalone sandbox retains its
+four-measurement exercise.
 
 ## Workspace and operations
 

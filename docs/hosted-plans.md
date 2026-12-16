@@ -16,7 +16,8 @@ is private. This repository remains a free, standalone local exercise.
 
 All plans include platform hosting and operation, maintenance and updates,
 Raw preservation with SHA-256 fingerprints, configured Silver checks, rejection
-quarantine with reasons, Gold publication and source-to-output traceability.
+quarantine with reasons, scheduled Gold publication, facts and dimensions, and
+source-to-output traceability with publication fingerprints.
 An access and security journal records who did what and when; entries cannot be
 edited or deleted through the application.
 Consumer accounts access the Gold SQL workspace.
@@ -134,7 +135,7 @@ LeanTrace connects supported files, feeds, databases, object storage and message
 
 ### Does our BI tool control whether processing completes?
 
-No. Gold publication and destination transfer are separate from BI access. BI, BI or another BI tool reads the published destination independently; a user does not need to open a dashboard for the internal workflow to run.
+No. Gold publication and destination transfer are separate from BI access. Your BI tool reads the published destination independently; a user does not need to open a dashboard for the internal workflow to run.
 
 ### What does the audit trail record?
 

@@ -1,11 +1,32 @@
 # Current product workflow: recorded evidence
 
-Reviewed December 14, 2026. This document describes the recorded LeanTrace
+Reviewed December 16, 2026. This document describes the recorded LeanTrace
 workspace. The [workflow video](https://leantrace.org/demo.html) and the
 [engineering paper](https://leantrace.org/engineering.html#pipeline-trial)
 provide the visual walkthrough and its technical scope.
 
-## What the recording shows
+## Latest business-model walkthrough
+
+The [latest video](https://youtu.be/WBc_L89uNyo) follows a synthetic enterprise
+sales and logistics model: 4 facts, 9 dimensions and 23 relationships. The saved
+model publishes automatically on a 60-second schedule. Tableau displays 24,822
+order lines, 28,009 shipment lines, 87,027 stock movements and 570,000 daily
+inventory records. Each displayed group matched an independent destination query;
+key and relationship checks found no duplicate dimension keys or orphan references.
+
+The video traces the order-line count to its Gold publication ID and file SHA-256.
+The [illustrated guide](https://leantrace.org/user-guide.html#trace-joined-business-rows)
+also shows four sales joined to their customers and products. Twelve evidence rows
+identify the three contributing Gold tables and their distinct file fingerprints.
+Each hash matched the actual Gold file, manifest and destination publication record.
+The repeated amount supplies context for each contributor; it is not an extra sale.
+Records from the same file share its fingerprint.
+
+Gold publication stays independent of transfers and BI readers. Destinations can
+be hosted in your cloud or on your local Linux server. This functional walkthrough
+is separate from the two endurance campaigns and from the runnable sandbox.
+
+## Earlier public-data recording
 
 | Stage | Observed result |
 | --- | --- |

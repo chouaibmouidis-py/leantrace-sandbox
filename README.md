@@ -11,13 +11,15 @@ The [public sandbox page](https://leantrace.org/sandbox.html) explains what this
 repository reproduces and what it leaves to the wider framework.
 
 [Watch the current LeanTrace workflow](https://leantrace.org/demo.html)
-to see source schedules, versioned Silver rules, Gold SQL, real execution
-identifiers, cloud synchronization and a BI reader displaying real NOAA data. Read the
+to see a sales and logistics model with facts, dimensions, automatic Gold
+publication and final Tableau results. The earlier public-data workflow remains
+available on the same page. Read the
 [recorded workflow scope](docs/current-workflow.md) for the observed counts and
 the distinction between the framework and this standalone sandbox.
 
-The current recording uses public source data. This sandbox uses four synthetic
-machine measurements: three accepted and one rejected.
+The latest recording uses synthetic enterprise data. The earlier workflow uses
+public source data. This sandbox uses four synthetic machine measurements:
+three accepted and one rejected.
 
 ## Hosted LeanTrace
 
