@@ -2,6 +2,11 @@
 
 Monthly subscriptions in USD, excluding taxes.
 
+LeanTrace serves organizations of any size, including large enterprises. Each deployment is defined by its sources, processing capacity, access requirements and contractual service commitments.
+LeanTrace delivers the agreed processing and operating service. Customers define
+their source access, business rules and expected outputs.
+[Service scope and responsibilities](https://leantrace.org/policies.html#service-scope).
+
 | Plan | Administrators | Consumers | Monthly price |
 | --- | ---: | ---: | ---: |
 | Starter | 2 | 10 | $2,000 |
@@ -67,7 +72,7 @@ backups, restoration, support coverage, availability and recovery commitments.
 
 ### Which plan should we choose?
 
-Choose Starter for a first team (2 administrators and 10 consumers), Team for a growing team (3 and 20), or Growth for several teams (5 and 50). Enterprise covers a wider deployment with tailored capacity and contractual service requirements. Review the source, Gold table and monthly data allowances alongside your account needs.
+Choose the plan whose account allowances, connected sources, Gold tables, monthly data allowance and service commitments match your deployment. Starter includes 2 administrators and 10 consumers; Team 3 and 20; Growth 5 and 50. Enterprise provides tailored capacity and contractual commitments. Plan selection follows the agreed service scope.
 
 ### What are the subscription prices?
 

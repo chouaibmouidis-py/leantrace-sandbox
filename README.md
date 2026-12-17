@@ -74,6 +74,8 @@ Gold summaries, validation failures and output protection. See the
 
 ## Continue with the hosted platform
 
+LeanTrace serves organizations of any size, including large enterprises. Each deployment is defined by its sources, processing capacity, access requirements and contractual service commitments.
+
 LeanTrace hosts and operates the complete platform, including maintenance and
 updates. Administrators connect sources, configure rules and relationships,
 build facts and dimensions, and enable processing and publication schedules.
