@@ -131,7 +131,7 @@ The listed subscriptions cover the LeanTrace service. Your BI tools and external
 
 ### Which sources and destinations can we connect?
 
-LeanTrace connects supported files, feeds, databases, object storage and message streams. Published Gold datasets can be synchronized to a configured destination. We confirm the connector, authentication and data format for your source during scoping. See the [solution overview](https://leantrace.org/solution.html) and [workflow demonstration](https://leantrace.org/demo.html).
+LeanTrace connects CRM APIs, files, feeds, databases, object storage and message streams. CRM records use bearer-token or OAuth authentication and configured pagination; follow the [CRM connection guide](https://leantrace.org/user-guide.html#connect-a-crm). Published Gold datasets can be synchronized to a configured destination. We confirm the connector, authentication and data format for your source during scoping. See the [solution overview](https://leantrace.org/solution.html) and [workflow demonstration](https://leantrace.org/demo.html).
 
 ### Does our BI tool control whether processing completes?
 

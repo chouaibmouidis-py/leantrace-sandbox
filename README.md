@@ -29,6 +29,13 @@ See [plans and included services](docs/hosted-plans.md) or the
 [website pricing page](https://leantrace.org/pricing.html).
 The standalone sandbox below remains free to run locally.
 
+## CRM connection
+
+The hosted platform connects CRM records through their HTTPS API with bearer-token
+or OAuth authentication, pagination and scheduled Raw → Silver → Gold processing.
+Follow the [CRM connection guide](https://leantrace.org/user-guide.html#connect-a-crm)
+and the [live qualification](https://leantrace.org/verified-behavior.html#crm-qualification).
+
 ## Resource management update
 
 Gold input reads now use controlled batches, and local and cloud transfers share
