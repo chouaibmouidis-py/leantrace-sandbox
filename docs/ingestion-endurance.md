@@ -14,7 +14,7 @@ message flow.
 | --- | --- |
 | HTTP responses verified | 792 per source |
 | HTTP or transport errors | 0 recorded |
-| Synthetic message stream deliveries verified | 47,489 across two partitions, contiguous positions |
+| Simulated message stream deliveries verified | 47,489 across two partitions, contiguous positions |
 | Repeated-delivery checks | 792 |
 | Memory samples | 15,830, one every 15 seconds |
 | Process RSS after the first hour | 43.8–45.3 MiB |
@@ -86,11 +86,11 @@ dataset row counts, and followed Raw → Silver → Gold provenance.
 | Verification duration | 244.34 seconds |
 
 The inventory covers files referenced by retained metadata and manifests. The
-EC2 instance was stopped after the evidence and verification results were collected.
+cloud instance was stopped after the evidence and verification results were collected.
 
 ## Resource management
 
 Controlled Gold scans and capacity-managed transfers are described in the
 [current workflow](current-workflow.md#resource-management-update---december-14-2026).
-The public sandbox remains a runnable synthetic data-quality exercise; its
+The public sandbox remains a runnable data-quality exercise; its
 [test toolkit](testing.md) explains the checks available in this repository.

@@ -1,51 +1,18 @@
 # LeanTrace sandbox
 
-Run a small, standalone data quality exercise on synthetic machine measurements.
-The sandbox illustrates observable Raw, Silver and Gold results using its own
-example code and configuration.
+**Preserve the input. Inspect the checks. Verify the result.**
 
-This repository contains only the standalone example. It does not include the
-LeanTrace framework source code, internal configuration or private documentation.
+Run a standalone Raw → Silver → Gold exercise on your own machine. Inspect the
+original file, accepted records, quarantined records and published summaries.
+The included dataset contains four machine measurements.
 
-The [public sandbox page](https://leantrace.org/sandbox.html) explains what this
-repository reproduces and what it leaves to the wider framework.
-
-[Watch the current LeanTrace workflow](https://leantrace.org/demo.html)
-to see a sales and logistics model with facts, dimensions, automatic Gold
-publication and final Tableau results. The earlier public-data workflow remains
-available on the same page. Read the
-[recorded workflow scope](docs/current-workflow.md) for the observed counts and
-the distinction between the framework and this standalone sandbox.
-
-The latest recording uses synthetic enterprise data. The earlier workflow uses
-public source data. This sandbox uses four synthetic machine measurements:
-three accepted and one rejected.
-
-## Hosted LeanTrace
-
-LeanTrace hosts and operates the full platform. Plans start at **$2,000/month**
-(USD, excluding taxes), including platform maintenance, updates and onboarding.
-See [plans and included services](docs/hosted-plans.md) or the
-[website pricing page](https://leantrace.org/pricing.html).
-The standalone sandbox below remains free to run locally.
-
-## CRM connection
-
-The hosted platform connects CRM records through their HTTPS API with bearer-token
-or OAuth authentication, pagination and scheduled Raw → Silver → Gold processing.
-Follow the [CRM connection guide](https://leantrace.org/user-guide.html#connect-a-crm)
-and the [live qualification](https://leantrace.org/verified-behavior.html#crm-qualification).
-
-## Resource management update
-
-Gold input reads now use controlled batches, and local and cloud transfers share
-the framework's profile-based capacity accounting. Transfers wait for available
-capacity and release their reservation after success or failure. Gold publication
-remains independent of BI access. Read the [technical details and verification](docs/current-workflow.md#resource-management-update---december-14-2026).
+[Run the exercise](#quick-start) ·
+[Explore LeanTrace](https://leantrace.org/solution.html) ·
+[Follow the illustrated user guide](https://leantrace.org/user-guide.html)
 
 ## Quick start
 
-With uv 0.13.0 installed, run these commands in a terminal.
+Install uv 0.13.0, then run:
 
 ```sh
 git clone https://github.com/chouaibmouidis-py/leantrace-sandbox.git
@@ -53,47 +20,47 @@ cd leantrace-sandbox
 uv run --locked python sandbox.py
 ```
 
-**Expected result:** 3 accepted measurements, 1 rejected measurement with a
+**Expected result:** 3 accepted measurements, 1 quarantined measurement with a
 missing machine ID, and 2 machine summaries in `output/gold.csv`.
 
-The initial setup downloads the required runtime dependencies if needed.
-The sandbox itself runs locally without a cloud account, credentials, or a database server.
-For another run, choose a new directory with `--output output/next`.
+The exercise runs locally without a cloud account, credentials or a database
+server. The first setup installs its runtime dependency. For another execution,
+choose a new output directory with `--output output/next`.
 
 ## Inspect the results
 
-| File | What to verify |
+| File | What to inspect |
 | --- | --- |
-| `output/raw.csv` | The original bytes of the synthetic fixture |
-| `output/silver.parquet` | Three rows with a present measurement key and a finite temperature |
-| `output/rejected.parquet` | One row with a missing machine ID and a `rejection_reason` column |
-| `output/gold.csv` | Aggregates computed from the three accepted rows |
-| `output/manifest.json` | The Raw SHA-256 and the accepted and rejected counts |
+| `output/raw.csv` | The original input bytes |
+| `output/silver.parquet` | Three accepted measurements with complete keys and finite temperatures |
+| `output/rejected.parquet` | The rejected measurement and its `rejection_reason` |
+| `output/gold.csv` | Two summaries computed from accepted records |
+| `output/manifest.json` | The Raw SHA-256 fingerprint and accepted/rejected counts |
 
 | Machine | Measurements | Average °C | Maximum °C |
 | --- | ---: | ---: | ---: |
 | press-01 | 2 | 22 | 24 |
 | press-02 | 1 | 18 | 18 |
 
+The record key is the pair `machine_id` and `measured_at`. The manifest's
+fingerprint identifies the Raw file's bytes.
+
 ## Input rules
 
-The sandbox checks the synthetic input before publishing anything:
-
 - The header must be exactly `machine_id,measured_at,temperature_c`.
-- A row with a missing machine ID or timestamp is retained in
-  `rejected.parquet` with `rejection_reason = missing_key`.
-- A row with a missing or non-finite (`NaN`, `Infinity`) temperature is
-  retained with `rejection_reason = invalid_temperature`.
-- A non-numeric temperature or an invalid timestamp fails the run with a clear
-  message.
-- A repeated complete key stops the run before Gold.
-- An empty file, a header-only file, or a run with no accepted rows fails
-  instead of publishing an empty Gold result.
+- A missing machine ID or timestamp sends the record to `rejected.parquet`
+  with `rejection_reason = missing_key`.
+- A missing or non-finite temperature sends the record to quarantine with
+  `rejection_reason = invalid_temperature`.
+- Non-numeric temperatures, invalid timestamps and repeated complete keys stop
+  this exercise before Gold publication.
+- Empty inputs, header-only inputs and inputs with no accepted records fail
+  before Gold publication.
 
-The header is checked before creating the output directory. Once the header
-is accepted, Raw is written before value and key checks, so failures at those
-later stages leave the received bytes available for inspection. No Gold file
-is published on failure.
+The header is checked before the output directory is created. After header
+validation, Raw is preserved before value and key checks. A failure at those
+later stages leaves the input available for inspection. Existing output
+folders are protected against overwriting.
 
 ## Reproduce the checks
 
@@ -101,20 +68,51 @@ is published on failure.
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-The suite checks Raw integrity, the Silver and Gold results, duplicate-key
-failure before Gold publication, header and value validation, and protection
-against overwriting an existing output directory. See the
-[testing guide](docs/testing.md) for individual commands, the
-[framework guarantees](docs/framework-guarantees.md) for the wider
-verification scope, and the [two cloud trials](docs/ingestion-endurance.md) for
-collection, processing, recovery and integrity results.
+The suite checks exact Raw bytes and fingerprint, accepted and rejected records,
+Gold summaries, validation failures and output protection. See the
+[test toolkit](docs/testing.md) for focused commands.
 
-## Two cloud trials
+## Continue with the hosted platform
 
-The [current trial report](docs/ingestion-endurance.md) presents 66 hours of data
-collection and the December 13–14 Raw → Silver → Gold workload. The latter
-published 22 business tables, resumed after both memory stops and completed
-integrity checks on 41,533 files with no errors detected.
+LeanTrace hosts and operates the complete platform, including maintenance and
+updates. Administrators connect sources, configure rules and relationships,
+build facts and dimensions, and enable processing and publication schedules.
+Consumers query authorized Gold tables. BI reads the configured cloud destination
+or local Linux server independently of Gold publication.
 
-Read the [engineering paper](https://leantrace.org/engineering.html) for the
-configuration, results, recovery chronology and resource management improvements.
+| Your next step | Guide |
+| --- | --- |
+| Follow the complete customer journey | [Getting started with LeanTrace](https://leantrace.org/getting-started.html) |
+| Connect a CRM through its API | [Illustrated CRM connection](https://leantrace.org/user-guide.html#connect-a-crm) |
+| Build facts and dimensions | [Business-model guide](https://leantrace.org/user-guide.html#build-a-business-model) |
+| Inspect the files behind a BI result | [Joined-sale provenance](https://leantrace.org/user-guide.html#trace-joined-business-rows) |
+| Watch the platform and its results | [Product demonstrations](https://leantrace.org/demo.html) |
+| Review the measured results | [Engineering paper](https://leantrace.org/engineering.html) |
+| Compare subscriptions | [Plans and services](docs/hosted-plans.md) |
+
+CRM collection supports bearer-token or OAuth authentication, configured
+pagination and scheduled Raw → Silver → Gold processing. The
+[live CRM qualification](https://leantrace.org/verified-behavior.html#crm-qualification)
+verified companies, contacts and opportunities with their relationships.
+
+The runnable repository contains this measurement exercise. The hosted workspace,
+CRM connections and business-model designer are documented in the links above;
+the framework implementation remains private.
+
+## Verified product workflows
+
+- **66-hour ingestion endurance:** a separate collection trial.
+- **Approximately 36-hour end-to-end qualification:** 15 configured sources,
+  22 published Gold tables and 41,533 files verified with zero integrity errors.
+- **Sales and logistics:** 4 facts, 9 dimensions and 23 relationships, automatic
+  publication and verified BI results across more than 700,000 business records.
+- **CRM:** 2,500 records across three source objects, scheduled processing,
+  three Gold tables and two relationships with zero orphan records.
+
+Read the [current workflow](docs/current-workflow.md),
+[verified platform behavior](docs/framework-guarantees.md) and
+[two-trial report](docs/ingestion-endurance.md) for the corresponding evidence.
+
+Hosted plans start at **$2,000/month**, excluding taxes.
+[View pricing](https://leantrace.org/pricing.html) or
+[discuss your workflow](https://leantrace.org/contact.html).

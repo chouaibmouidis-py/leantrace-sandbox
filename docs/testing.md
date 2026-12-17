@@ -20,7 +20,7 @@ uv run --locked python -m unittest discover -s tests -v -k header_only
 uv run --locked python -m unittest discover -s tests -v -k existing_output
 ```
 
-To try another synthetic input, save a CSV with the same header as
+To try another input, save a CSV with the same header as
 `fixtures/measurements.csv`, then run the CLI with a new output path.
 
 ```sh

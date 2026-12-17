@@ -1,82 +1,85 @@
-# Current product workflow: recorded evidence
+# Current LeanTrace workflow
 
-Reviewed December 16, 2026. This document describes the recorded LeanTrace
-workspace. The [workflow video](https://leantrace.org/demo.html) and the
-[engineering paper](https://leantrace.org/engineering.html#pipeline-trial)
-provide the visual walkthrough and its technical scope.
+Reviewed December 17, 2026. This document links the hosted platform's operating
+journey and verified results to the runnable exercise in this repository.
 
-## Latest business-model walkthrough
+## Start with the complete customer journey
 
-The [latest video](https://youtu.be/WBc_L89uNyo) follows a synthetic enterprise
-sales and logistics model: 4 facts, 9 dimensions and 23 relationships. The saved
-model publishes automatically on a 60-second schedule. Tableau displays 24,822
-order lines, 28,009 shipment lines, 87,027 stock movements and 570,000 daily
-inventory records. Each displayed group matched an independent destination query;
-key and relationship checks found no duplicate dimension keys or orphan references.
+[Getting started with LeanTrace](https://leantrace.org/getting-started.html)
+covers workspace access, source configuration, separate collection and Silver
+schedules, quality checks, facts and dimensions, automatic Gold publication,
+destination transfers and BI results. The
+[illustrated user guide](https://leantrace.org/user-guide.html) supplies the steps
+and actual interface captures, including account management and email setup.
 
-The video traces the order-line count to its Gold publication ID and file SHA-256.
-The [illustrated guide](https://leantrace.org/user-guide.html#trace-joined-business-rows)
-also shows four sales joined to their customers and products. Twelve evidence rows
-identify the three contributing Gold tables and their distinct file fingerprints.
-Each hash matched the actual Gold file, manifest and destination publication record.
-The repeated amount supplies context for each contributor; it is not an extra sale.
-Records from the same file share its fingerprint.
+## Business-model walkthrough
 
-Gold publication stays independent of transfers and BI readers. Destinations can
-be hosted in your cloud or on your local Linux server. This functional walkthrough
-is separate from the two endurance campaigns and from the runnable sandbox.
+The [sales and logistics video](https://youtu.be/WBc_L89uNyo) follows 4 facts,
+9 dimensions and 23 relationships. The model includes orders, customers,
+products, sites, warehouses, stores, deliveries, stock movements and inventory.
+Its saved schedule publishes Gold automatically. BI results cover more than
+700,000 business records; displayed groups matched independent destination
+queries, with no duplicate dimension keys or orphan relationships detected.
 
-## Earlier public-data recording
+The [joined-sale view](https://leantrace.org/user-guide.html#trace-joined-business-rows)
+shows each sale, its customer and product alongside the distinct SHA-256
+fingerprints of their contributing Gold files. Each fingerprint was checked
+against the published file, manifest and destination publication record.
+Records from the same file share its fingerprint. The report query, filters
+and publication identifiers establish the context of a particular result.
 
-| Stage | Observed result |
-| --- | --- |
-| Sources | 15 configured public sources, selected individually, with separate extraction and Silver intervals. This count does not mean 15 completed Silver publications. |
-| Silver conversions | Explicit field conversions and timestamp normalization, with saved plan versions. Raw inputs remain separate. |
-| Business rules | Saved contract versions, explicit activation and quarantine handling. |
-| Published Silver | Real Vélib run `b20139ded3b44c28a5f7d33dfc17bc99`: 1,525 accepted rows, with a preview limited to 50. |
-| Gold | 22 published business tables, including detailed records and summaries. A read-only query returns real Vélib availability data. |
-| Monitoring | Actual execution identifiers, accepted and quarantined counts, and application notifications. |
-| Database destinations | Automatic synchronization after successful Gold publication, with table name, run identifier, row count and outcome in the transfer journal. |
-| BI | A live cloud connection displays `gold.noaa_alerts`: 13 fields and 668 rows in the captured snapshot. |
-| Local database | The recording shows a separate local destination. |
+## CRM connection and qualification
 
-## Local and cloud
+The [CRM guide](https://leantrace.org/user-guide.html#connect-a-crm) shows the
+source form, authentication references, pagination, sample reading, column/key
+review, enabled schedules and published Gold results in seven actual captures.
+The same collection, validation, quarantine and provenance workflow applies.
 
-Published Gold datasets can be sent to a destination hosted locally or in the
-cloud. Select the connection settings and credentials that match your destination.
-BI readers access published results independently of processing.
+The live API qualification processed 2,500 records across companies, contacts
+and opportunities. Source schedules performed Raw reception and Silver processing;
+the Gold schedule published three tables. Both fact-to-company relationships
+had zero orphan records. A Gold join returned all 1,000 opportunities.
 
-## Runnable sandbox
+[Read the verified CRM scope](https://leantrace.org/verified-behavior.html#crm-qualification).
 
-The public sandbox remains a standalone exercise with four synthetic machine
-measurements: three accepted, one rejected and two Gold summaries. It does not
-contain the framework UI or reproduce the real-source workload above.
+## Collection, publication and BI
 
-The transfer journal records destination operations and run identifiers. The
-recording's row counts describe its captured snapshots. The completed cloud
-workloads are documented in the [two-trial report](ingestion-endurance.md).
+Each source has separate extraction and Silver intervals. Gold models and
+single-table transformations have their own publication schedules. A destination
+transfer follows successful publication when enabled. Gold publication remains
+independent of transfers, BI readers and notification delivery.
+
+Published Gold datasets can be transferred to the configured cloud destination
+or local Linux server. BI uses its own read access to that destination.
+[Follow the destination steps](https://leantrace.org/user-guide.html#connect-a-destination-and-bi).
+
+The [earlier public-data recording](https://leantrace.org/demo.html) remains
+available alongside the business-model walkthrough. The
+[two-trial report](ingestion-endurance.md) documents the separate 66-hour
+collection and approximately 36-hour end-to-end campaigns.
 
 ## Resource management update - December 14, 2026
 
-Gold publication and SQL queries use reusable input readers with at most 8,192
-rows per input batch, no batch or file read-ahead and no parallel input reads.
-Filtering, aggregation and joins retain their existing results.
+LeanTrace reads Gold inputs in controlled batches and coordinates transfers with
+collection and calculation through the workload's resource budget. Transfers
+wait for available capacity and release their reservation when finished, including
+after failure. Current-state and history transfers follow the same budget rules.
 
-Destination connection checks and transfers reserve the smaller of the profile's
-per-treatment allowance and 25% of its shared budget. Requests wait for capacity
-and return their reservation after success or failure. Waiting destination
-requests are serialized before taking a reservation. Transfers share admission
-with ingestion, leaving the 75% compute share available under the existing rules.
+[Read the engineering update](https://leantrace.org/engineering.html#resource-management).
 
-Destination transfers apply memory limits derived from their reservation. Export
-batches are read sequentially and checked against the reserved allowance. Current-state and
-history transfers apply the same allowance. Scheduled Gold publication remains
-independent of transfer execution, and BI tools read the destination separately.
+## Current release verification
 
-The framework verification run completed with **1,135 passing tests**. Four
-database integration tests require a configured external database. Checks cover
-real SQL results, reusable scans, capacity admission, waiting, failure cleanup and
-current/history memory settings. These mechanisms belong to the framework; the
-sandbox remains the standalone synthetic exercise described in its quick start.
+The December 17 local release verification completed with **1,269 passing tests,
+zero failures and zero skipped tests**. This includes all five real SQL
+qualification scenarios covering publication history and scheduled fact/dimension
+publication, transfer and read-only result checks. The CI type, lint and formatting
+checks also passed. This is a functional release check, distinct from the two
+endurance campaigns.
 
-Read the [engineering update](https://leantrace.org/engineering.html#resource-management).
+## Run the included exercise
+
+This repository runs four machine measurements through a standalone quality
+exercise: three accepted, one quarantined and two published Gold summaries.
+Its commands and expected results are in the [README](../README.md).
+The [test toolkit](testing.md) reproduces the exercise's checks. The hosted
+platform's private implementation is separate from this example.

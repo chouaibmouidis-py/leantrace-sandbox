@@ -1,10 +1,10 @@
 # LeanTrace framework guarantees
 
-Reviewed December 16, 2026. These tables describe the framework's verified
+Reviewed December 17, 2026. These tables describe the framework's verified
 behavior. The [current workflow](current-workflow.md) covers the workspace and
 resource management. The [two cloud trials](ingestion-endurance.md) cover collection,
 processing, automatic recovery and stored-file integrity. The runnable sandbox
-provides the synthetic data-quality exercise described in the README.
+provides the data-quality exercise described in the README.
 
 ## Ingestion and recovery
 
@@ -23,14 +23,15 @@ provides the synthetic data-quality exercise described in the README.
 
 | Capability | Verified behavior |
 | --- | --- |
-| Gold input scans | Reusable scanners read up to 8,192 rows per batch without batch/file read-ahead or parallel input reads. Tests preserve SQL results and self-joins. |
+| Gold input scans | Reusable input readers process controlled batches without speculative reads. Tests preserve SQL results and self-joins. |
 | Transfer admission | Local and cloud operations reserve capacity within the selected profile, wait while capacity is occupied and release reservations after failure. |
 | Adapter budgets | Destination limits derive from the reservation, and decoded export batches are checked against their allowance. Current and history exports receive the same allowance. |
 | Publication independence | Scheduled Gold publication queues destination work separately; BI tools read published data through their destination. |
 
-The December 14 framework suite completed with 1,135 passing tests; four
-database integration tests require their external database configuration.
-See the [current workflow update](current-workflow.md#resource-management-update---december-14-2026).
+The December 17 local release verification completed with **1,269 passing tests,
+zero failures and zero skips**, including the five real SQL qualification cases.
+Type, lint and formatting checks passed. See the
+[current verification scope](current-workflow.md#current-release-verification).
 
 ## Data quality and publication
 
@@ -46,14 +47,14 @@ See the [current workflow update](current-workflow.md#resource-management-update
 
 ## Business model and BI evidence
 
-The synthetic enterprise qualification covers 4 fact tables, 9 dimensions and 23
+The enterprise qualification covers 4 fact tables, 9 dimensions and 23
 relationships with automatic 60-second model publication. The recorded BI results
 match independent destination queries. A joined-sale evidence view shows each sale,
 its customer and product, and three distinct Gold file fingerprints. Each hash was
 verified against the published file, manifest and destination record. Fingerprints
 identify files; records from the same file share them.
 
-See the [current workflow](current-workflow.md#latest-business-model-walkthrough)
+See the [current workflow](current-workflow.md#business-model-walkthrough)
 and the [illustrated guide](https://leantrace.org/user-guide.html#trace-joined-business-rows).
 These checks belong to the full platform; the standalone sandbox retains its
 four-measurement exercise.
@@ -69,7 +70,7 @@ four-measurement exercise.
 
 ## Reproduce selected checks
 
-The sandbox's synthetic sample verifies exact Raw bytes and fingerprint,
+The sandbox's included sample verifies exact Raw bytes and fingerprint,
 accepted and rejected row counts, and the Gold result. It also exercises
 duplicate-key failure, header and value validation, rejection reasons, refusal
 to publish an empty Gold result, and preservation of an existing output
