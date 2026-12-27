@@ -77,10 +77,26 @@ Gold summaries, validation failures and output protection. See the
 LeanTrace serves organizations of any size, including large enterprises. Each deployment is defined by its sources, processing capacity, access requirements and contractual service commitments.
 
 LeanTrace hosts and operates the complete platform, including maintenance and
-updates. Administrators connect sources, configure rules and relationships,
-build facts and dimensions, and enable processing and publication schedules.
-Consumers query authorized Gold tables. BI reads the configured cloud destination
-or local Linux server independently of Gold publication.
+updates. Your data stays on your cloud or Linux server. Administrators connect
+sources, configure cleaning, standardization, normalization, conversions and
+business rules in Silver, build facts and dimensions, and enable processing and
+publication schedules. BI reads the configured cloud destination or local Linux
+server independently of Gold publication.
+
+### Each business need has its data
+
+In the hosted workspace, consumers access the data layers their administrator
+authorizes.
+
+| Data layer | Business need |
+| --- | --- |
+| **Raw** | Original received data for exploration, data science and model training. |
+| **Silver** | Cleaned, standardized and normalized data for analysis, data science and machine learning. |
+| **Gold** | Business datasets, facts and dimensions for analysts, business teams, SQL and BI. |
+
+The administrator chooses which layers each consumer can read: **Raw, Silver, Gold, or a combination**. Access can be granted for **24, 48 or 72 hours, or without expiration**, and changed or revoked at any time. Source configuration, data preparation and publication remain administrator actions.
+
+The business need determines the data layer. The administrator decides the access.
 
 | Your next step | Guide |
 | --- | --- |
